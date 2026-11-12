@@ -157,7 +157,7 @@ class GroupController extends GetxController {
           .from('group_members')
           .select('group_id')
           .eq('user_id', currentUserId)
-          .eq('status', 'active');
+          .filter('status', 'in', '("active","pending")');
 
       // Extract the group IDs into a list of strings
       final List<String> groupIds = (myMemberships as List)
