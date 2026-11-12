@@ -15,6 +15,7 @@ class UserModel {
   final double? latitude;
   final String? address;
   final String? userName;
+  final String? status;
 
   UserModel({
     required this.id,
@@ -30,7 +31,8 @@ class UserModel {
     this.profilePic,
     this.longitude,
     this.latitude,
-    this.address
+    this.address,
+    required this.status,
   });
 
   /// Factory constructor to create a PlayerModel from a JSON map
@@ -53,7 +55,8 @@ class UserModel {
       longitude  : json['longitude'] ?? 0.0,
       latitude   : json['latitude'] ?? 0.0,
       address    : json['address'] ?? '',
-      userName   : json['username'] ?? ''
+      userName   : json['username'] ?? '',
+      status     : json['status'] ?? 'pending'
     );
   }
 
@@ -68,7 +71,7 @@ class UserModel {
       'full_name': fullName,
       'phone_number': phoneNumber,
       'role': role,
-      'email': email,
+      'email': email
     };
   }
 

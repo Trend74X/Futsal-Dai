@@ -7,10 +7,12 @@ import 'package:futsal_dai/src/helper/image_helper.dart';
 import 'package:futsal_dai/src/helper/log_helper.dart';
 import 'package:futsal_dai/src/helper/notification_helper.dart';
 import 'package:futsal_dai/src/model/user_model.dart';
+import 'package:futsal_dai/src/views/admin/admin_dashboard.dart';
 import 'package:futsal_dai/src/views/auth/log_in.dart';
 import 'package:futsal_dai/src/views/auth/verify_password_page.dart';
 import 'package:futsal_dai/src/views/owner/owner_bottomsheet.dart';
 import 'package:futsal_dai/src/views/player/player_bottomsheet.dart';
+import 'package:futsal_dai/src/widgets/custom_alert_dialog.dart';
 import 'package:futsal_dai/src/widgets/custom_toast.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -260,7 +262,8 @@ class AuthController extends GetxController {
         'email': userData['email'],
         'profile_pic': profileUrl,
         'username': userData['username'],
-        'fcm': fcm
+        'fcm': fcm,
+        'status': userData['role'] == 'owner' ? 'pending' : 'active'
       }).select();
       if (response.isNotEmpty)  log('Success! Inserted user: ${response.first}');
       logSuccess();
@@ -358,9 +361,18 @@ class AuthController extends GetxController {
           if(profile!.role == 'player') {
             Get.offAll(() => PlayerBottomsheet());
           } else if(profile!.role == 'owner') {
-            getVenueId();
+            if(profile!.status != 'active') {
+              customAlertDialog(
+                title: '', 
+                content: 'Your account status is currently ${profile!.status}. Please reach out to the administrator for more information.', 
+                confirmText: 'OK', 
+                confirmAction: () => Get.offAll(() => LogInPage())
+              );
+            } else{
+              getVenueId();
+            }
           } else if(profile!.role == 'admin') {
-            Get.offAll(() => OwnerBottomsheet());();
+            Get.offAll(() => AdminDashboard());
           }
         }
       }
