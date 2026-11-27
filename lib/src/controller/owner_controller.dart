@@ -148,9 +148,14 @@ class OwnerController extends GetxController {
     }
 
     try {
+      final venueDataWithStatus = {
+        ...futsalVenues,
+        'status': 'pending',
+      };
+
       final venueResponse = await supabase
           .from('futsal_venues')
-          .insert(futsalVenues)
+          .insert(venueDataWithStatus)
           .select('id')
           .single();
       final int venueId = venueResponse['id'];
@@ -164,6 +169,7 @@ class OwnerController extends GetxController {
       }).toList();
 
       await supabase.from('futsal_grounds').insert(groundsData);
+
       showToast(message: "Venue and pitches saved successfully!", isSuccess: true);
       logSuccess();
       return true;

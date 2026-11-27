@@ -263,7 +263,6 @@ class AuthController extends GetxController {
         'profile_pic': profileUrl,
         'username': userData['username'],
         'fcm': fcm,
-        'status': userData['role'] == 'owner' ? 'pending' : 'active'
       }).select();
       if (response.isNotEmpty)  log('Success! Inserted user: ${response.first}');
       logSuccess();

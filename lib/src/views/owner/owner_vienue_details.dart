@@ -13,6 +13,7 @@ import 'package:futsal_dai/src/model/amenities_model.dart';
 import 'package:futsal_dai/src/model/pitch_model.dart';
 import 'package:futsal_dai/src/widgets/custom_appbar_widget.dart';
 import 'package:futsal_dai/src/widgets/custom_map.dart';
+import 'package:futsal_dai/src/widgets/custom_marquee.dart';
 import 'package:futsal_dai/src/widgets/custom_textfield.dart';
 import 'package:futsal_dai/src/widgets/custom_toast.dart';
 import 'package:get/get.dart';
@@ -44,6 +45,7 @@ class _OwnerVenueDetailsState extends State<OwnerVenueDetails> {
   List<dynamic> deletedPitchIds = [];
   double venueLat = 0.0;
   double venueLong = 0.0;
+  bool venueActive = true;
 
   // Venue photos (slider gallery, up to 5)
   final ImagePicker picker = ImagePicker();
@@ -81,6 +83,7 @@ class _OwnerVenueDetailsState extends State<OwnerVenueDetails> {
         descriptionCon.text = venueRes['description'] ?? '';
         venueLat            = venueRes['latitude'] ?? 0.0;
         venueLong           = venueRes['longitude'] ?? 0.0;
+        venueActive         = venueRes['status'] == 'active' ? true : false;
 
         // Set existing gallery images
         final List<dynamic> galleryRes = venueRes['gallery_image_urls'] ?? [];
@@ -150,7 +153,8 @@ class _OwnerVenueDetailsState extends State<OwnerVenueDetails> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 12.h),
+                          statusPendingWidget(),
+                          SizedBox(height: venueActive == true ? 12.h : 0.h),
                           venueImageWidget(),
                           SizedBox(height: 20.h),
                           formWidget(),
@@ -175,6 +179,28 @@ class _OwnerVenueDetailsState extends State<OwnerVenueDetails> {
         ),
       ),
     );
+  }
+
+  Widget statusPendingWidget() {
+    return venueActive == true
+      ? SizedBox()
+      : Container(
+        height: 32.h,
+        color: red,
+        child: Container(
+          height: 24.h,
+          width: double.infinity,
+          color: red,
+          alignment: Alignment.center,
+          child: MarqueeText(
+            text: 'Your venues are currently inactive and hidden from players. Please contact the administrator to complete the activation process.',
+            style: TextStyle(
+              color: white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        )
+      );
   }
 
   Widget venueImageWidget() {
